@@ -80,7 +80,7 @@ public class SerialPort {
 	private native static FileDescriptor open(String path, int baudrate, int flags);
 	public native void close();
 	static {
-		 System.loadLibrary("serial_port");
+		 System.loadLibrary("ja_serial_port");
 		//System.loadLibrary("hdxserial_port");
 	}
 }
