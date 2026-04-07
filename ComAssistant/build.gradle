@@ -3,15 +3,15 @@ import org.apache.tools.ant.taskdefs.condition.Os
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 23
-    buildToolsVersion '28.0.3'
+    compileSdkVersion 34
+    buildToolsVersion '29.0.0'
 
 
 
     defaultConfig {
         applicationId "com.bjw.ComAssistant"
-        minSdkVersion 23
-        targetSdkVersion      23
+        minSdkVersion 34
+        targetSdkVersion   34
         compileOptions {
             sourceCompatibility JavaVersion.VERSION_1_7
             targetCompatibility JavaVersion.VERSION_1_7
