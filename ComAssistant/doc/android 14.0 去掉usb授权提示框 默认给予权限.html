@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 避免图片防盗链：在线预览会带上本系统的 referrer，可能导致图片 403；统一设为 no-referrer -->
+    <meta name="referrer" content="no-referrer">
+    <!-- 避免 https 站点预览时的 mixed-content：将 http 资源自动升级为 https -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>android 14.0 去掉usb授权提示框 默认给予权限</title>
+    <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/pc/css/detail_enter-ba6187dcfd.min.css">
+    <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/pc/themesSkin/skin-yellow/skin-yellow-28d34ab5fa.min.css">
+    <link rel="stylesheet" href="https://csdnimg.cn/public/sandalstrap/1.4/css/sandalstrap.min.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/common/csdn-toolbar/csdn-toolbar-default.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/collection-box/2.1.2/collection-box.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/user-tooltip/2.6/user-tooltip.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/user-medal/2.0.0/user-medal.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/user-accusation/1.0.5/user-accusation.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/user-ordertip/5.0.3/user-ordertip.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/order-payment/4.0.5/order-payment.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/side-toolbar/3.6/side-toolbar.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/common/csdn-footer/csdn-footer.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/user-login/3.0.0/user-login.css">
+    <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/pc/css/blog_code-01256533b5.min.css">
+    <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/chart-3456820cac.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/lib/swiper/6.0.4/css/swiper.css">
+    <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/kdoc_html_views-1a98987dfd.css">
+    <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/ck_htmledit_views-a50b13a894.css">
+    <link rel="stylesheet" href="https://csdnimg.cn/release/blog_editor_html/release1.6.12/ckeditor/plugins/chart/chart.css">
+    <link rel="stylesheet" href="https://g.csdnimg.cn/lib/cboxEditor/1.1.6/embed-editor.min.css">
+    <link rel="stylesheet" href="https://csdnimg.cn/release/blog_editor_html/release1.6.12/ckeditor/plugins/codesnippet/lib/highlight/styles/atom-one-dark.css">
+    <style>
+#content_views{
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none; 
+            user-select: none; 
+        }
+    </style>
+    <style>
+.MathJax_Message, .MathJax_Preview{
+            display: none !important;
+        }
+    </style>
+    <style>
+.hljs-ln{border-collapse:collapse}            .hljs-ln td{padding:0}            .hljs-ln-n{text-align: right;padding-right: 8px;}            .hljs-ln-n:before{content:attr(data-line-number)}
+    </style>
+    <style>
+pre{position: relative}pre:hover .code-full-screen{display:none !important;}.code-full-screen{display: none !important;position: absolute;right: 4px;top: 3px;width: 24px !important;height: 24px !important;margin: 4px !important;z-index: 20;}pre:hover .hljs-button{display: block}.hljs-button{display: none;position: absolute;right: 4px;top: 4px;font-size: 12px;color: #ffffff;background-color: #9999AA;width:58px;text-align: center;padding:2px 0;z-index: 20;margin: 8px;border-radius: 4px;cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.05);}.hljs-button:after{content: attr(data-title)}code .hljs-button{margin: 2px 8px;}
+    </style>
+    <style>
+.ins-code-runner-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+    .runner-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+    }
+
+    .runner-re-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex
+      flex-direction: column;
+      z-index: 2002;
+      width: 417px;
+      min-height: 320px;
+      background-color: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .runner-re-modal .title-box {
+      padding: 24px;
+      text-align: center;
+      color: #1A1A1A;
+    }
+    .runner-re-modal .title-box h2{
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 500;
+    }
+    .runner-re-modal .title-box p{
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    .runner-re-modal iframe {
+      padding: 0 24px;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border: none;
+    }
+
+    .runner-re-modal .bottom-box {
+      padding: 24px;
+      padding-bottom: 20px;
+    }
+
+    .runner-re-modal .pos-box {
+      position: relative;
+    }
+
+    .runner-re-modal .btn-inscode-modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      display: block;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+    .runner-re-modal .btn-inscode-modal-close img{
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+
+    .runner-re-modal .bottom-box .link-show-more{
+      display: flex;
+      font-size: 14px;
+      color: #1A1A1A;
+      align-items: center;
+      justify-content: center;
+    }
+    .runner-re-modal .bottom-box .link-show-more img{
+      width: 16px;
+      height: 16px;
+    }
+    .runner-re-modal .bottom-box .link-show-more img.normal{
+      display: block;
+    }
+    .runner-re-modal .bottom-box .link-show-more img.hover{
+      display: none;
+    }
+    .runner-re-modal .bottom-box .link-show-more:hover{
+      color: #006FFF;
+    }
+    .runner-re-modal .bottom-box .link-show-more:hover img.normal{
+      display: none;
+    }
+    .runner-re-modal .bottom-box .link-show-more:hover img.hover{
+      display: block;
+    }
+
+    .runner-dialog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2001;
+      pointer-events: none;
+    }
+
+    .runner-dialog  .runner-box {
+      width: 100%;
+      height: calc(100% - 56px);
+      background: #f9f9f9;
+      box-sizing: border-box;
+      position: relative;
+      pointer-events: auto;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    .runner-dialog  .runner-close-btn {
+      position: absolute;
+      top: -45px;
+      right: 15px;
+      width: 32px;
+      height: 32px;
+      background: url('https://i-operation.csdnimg.cn/images/293653aac4f24696a04c4e63df9d72c5.png') center center no-repeat;
+      background-size: 32px 32px;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .runner-dialog .runner-close-btn:hover {
+      opacity: 0.8;
+    }
+    .vip-guide-dialog {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 2001;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .vip-guide-dialog .pos-box {
+      position: relative;
+      padding: 32px;
+      padding-top: 52px;
+    }
+    .vip-guide-dialog .runner-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 24px;
+      height: 24px;
+      background: url('https://csdnimg.cn/release/blogv2/dist/pc/img/vip-limited-close-newWhite.png') center center no-repeat;
+      background-size: 24px 24px;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .vip-guide-dialog .runner-close-btn:hover {
+      opacity: 0.8;
+    }
+    .vip-guide-dialog p {
+      color: #1A1A1A;
+      text-align: center;
+    }
+    .vip-guide-dialog .title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .vip-guide-dialog .content {
+      margin-top: 16px;
+      font-size: 16px;
+      font-weight: 400;
+    }
+    .vip-guide-dialog a {
+      margin-top: 40px;
+      display: block;
+      padding: 14px 0;
+      background-color: #F9E5CA;
+      color: #5E3A1A;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .vip-guide-dialog a:hover {
+      background-color: #E9D4B8;
+    }
+    </style>
+    <style>
+.caption{box-sizing:content-box;}
+    </style>
+    <style>
+.MathJax_Hover_Frame {border-radius: .25em; -webkit-border-radius: .25em; -moz-border-radius: .25em; -khtml-border-radius: .25em; box-shadow: 0px 0px 15px #83A; -webkit-box-shadow: 0px 0px 15px #83A; -moz-box-shadow: 0px 0px 15px #83A; -khtml-box-shadow: 0px 0px 15px #83A; border: 1px solid #A6D ! important; display: inline-block; position: absolute}
+.MathJax_Menu_Button .MathJax_Hover_Arrow {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 4px; -webkit-border-radius: 4px; -moz-border-radius: 4px; -khtml-border-radius: 4px; font-family: 'Courier New',Courier; font-size: 9px; color: #F0F0F0}
+.MathJax_Menu_Button .MathJax_Hover_Arrow span {display: block; background-color: #AAA; border: 1px solid; border-radius: 3px; line-height: 0; padding: 4px}
+.MathJax_Hover_Arrow:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_Hover_Arrow:hover span {background-color: #CCC!important}
+    </style>
+    <style>
+#MathJax_About {position: fixed; left: 50%; width: auto; text-align: center; border: 3px outset; padding: 1em 2em; background-color: #DDDDDD; color: black; cursor: default; font-family: message-box; font-size: 120%; font-style: normal; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; border-radius: 15px; -webkit-border-radius: 15px; -moz-border-radius: 15px; -khtml-border-radius: 15px; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_About.MathJax_MousePost {outline: none}
+.MathJax_Menu {position: absolute; background-color: white; color: black; width: auto; padding: 2px; border: 1px solid #CCCCCC; margin: 0; cursor: default; font: menu; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+.MathJax_MenuItem {padding: 2px 2em; background: transparent}
+.MathJax_MenuArrow {position: absolute; right: .5em; padding-top: .25em; color: #666666; font-size: .75em}
+.MathJax_MenuActive .MathJax_MenuArrow {color: white}
+.MathJax_MenuArrow.RTL {left: .5em; right: auto}
+.MathJax_MenuCheck {position: absolute; left: .7em}
+.MathJax_MenuCheck.RTL {right: .7em; left: auto}
+.MathJax_MenuRadioCheck {position: absolute; left: 1em}
+.MathJax_MenuRadioCheck.RTL {right: 1em; left: auto}
+.MathJax_MenuLabel {padding: 2px 2em 4px 1.33em; font-style: italic}
+.MathJax_MenuRule {border-top: 1px solid #CCCCCC; margin: 4px 1px 0px}
+.MathJax_MenuDisabled {color: GrayText}
+.MathJax_MenuActive {background-color: Highlight; color: HighlightText}
+.MathJax_MenuDisabled:focus, .MathJax_MenuLabel:focus {background-color: #E8E8E8}
+.MathJax_ContextMenu:focus {outline: none}
+.MathJax_ContextMenu .MathJax_MenuItem:focus {outline: none}
+#MathJax_AboutClose {top: .2em; right: .2em}
+.MathJax_Menu .MathJax_MenuClose {top: -10px; left: -10px}
+.MathJax_MenuClose {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; font-family: 'Courier New',Courier; font-size: 24px; color: #F0F0F0}
+.MathJax_MenuClose span {display: block; background-color: #AAA; border: 1.5px solid; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; line-height: 0; padding: 8px 0 6px}
+.MathJax_MenuClose:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_MenuClose:hover span {background-color: #CCC!important}
+.MathJax_MenuClose:hover:focus {outline: none}
+    </style>
+    <style>
+.MathJax_Preview .MJXf-math {color: inherit!important}
+    </style>
+    <style>
+.MJX_Assistive_MathML {position: absolute!important; top: 0; left: 0; clip: rect(1px, 1px, 1px, 1px); padding: 1px 0 0 0!important; border: 0!important; height: 1px!important; width: 1px!important; overflow: hidden!important; display: block!important; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none}
+.MJX_Assistive_MathML.MJX_Assistive_MathML_Block {width: 100%!important}
+    </style>
+    <style>
+#MathJax_Zoom {position: absolute; background-color: #F0F0F0; overflow: auto; display: block; z-index: 301; padding: .5em; border: 1px solid black; margin: 0; font-weight: normal; font-style: normal; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; -webkit-box-sizing: content-box; -moz-box-sizing: content-box; box-sizing: content-box; box-shadow: 5px 5px 15px #AAAAAA; -webkit-box-shadow: 5px 5px 15px #AAAAAA; -moz-box-shadow: 5px 5px 15px #AAAAAA; -khtml-box-shadow: 5px 5px 15px #AAAAAA; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_ZoomOverlay {position: absolute; left: 0; top: 0; z-index: 300; display: inline-block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+#MathJax_ZoomFrame {position: relative; display: inline-block; height: 0; width: 0}
+#MathJax_ZoomEventTrap {position: absolute; left: 0; top: 0; z-index: 302; display: inline-block; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+    </style>
+    <style>
+.MathJax_Preview {color: #888; display: contents}
+#MathJax_Message {position: fixed; left: 1em; bottom: 1.5em; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
+#MathJax_MSIE_Frame {position: absolute; top: 0; left: 0; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px}
+.MathJax_Error {color: #CC0000; font-style: italic}
+    </style>
+    <style>
+.MJXp-script {font-size: .8em}
+.MJXp-right {-webkit-transform-origin: right; -moz-transform-origin: right; -ms-transform-origin: right; -o-transform-origin: right; transform-origin: right}
+.MJXp-bold {font-weight: bold}
+.MJXp-italic {font-style: italic}
+.MJXp-scr {font-family: MathJax_Script,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-frak {font-family: MathJax_Fraktur,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-sf {font-family: MathJax_SansSerif,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-cal {font-family: MathJax_Caligraphic,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-mono {font-family: MathJax_Typewriter,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-largeop {font-size: 150%}
+.MJXp-largeop.MJXp-int {vertical-align: -.2em}
+.MJXp-math {display: inline-block; line-height: 1.2; text-indent: 0; font-family: 'Times New Roman',Times,STIXGeneral,serif; white-space: nowrap; border-collapse: collapse}
+.MJXp-display {display: block; text-align: center; margin: 1em 0}
+.MJXp-math span {display: inline-block}
+.MJXp-box {display: block!important; text-align: center}
+.MJXp-box:after {content: " "}
+.MJXp-rule {display: block!important; margin-top: .1em}
+.MJXp-char {display: block!important}
+.MJXp-mo {margin: 0 .15em}
+.MJXp-mfrac {margin: 0 .125em; vertical-align: .25em}
+.MJXp-denom {display: inline-table!important; width: 100%}
+.MJXp-denom > * {display: table-row!important}
+.MJXp-surd {vertical-align: top}
+.MJXp-surd > * {display: block!important}
+.MJXp-script-box > *  {display: table!important; height: 50%}
+.MJXp-script-box > * > * {display: table-cell!important; vertical-align: top}
+.MJXp-script-box > *:last-child > * {vertical-align: bottom}
+.MJXp-script-box > * > * > * {display: block!important}
+.MJXp-mphantom {visibility: hidden}
+.MJXp-munderover, .MJXp-munder {display: inline-table!important}
+.MJXp-over {display: inline-block!important; text-align: center}
+.MJXp-over > * {display: block!important}
+.MJXp-munderover > *, .MJXp-munder > * {display: table-row!important}
+.MJXp-mtable {vertical-align: .25em; margin: 0 .125em}
+.MJXp-mtable > * {display: inline-table!important; vertical-align: middle}
+.MJXp-mtr {display: table-row!important}
+.MJXp-mtd {display: table-cell!important; text-align: center; padding: .5em 0 0 .5em}
+.MJXp-mtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-mlabeledtr {display: table-row!important}
+.MJXp-mlabeledtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mlabeledtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-merror {background-color: #FFFF88; color: #CC0000; border: 1px solid #CC0000; padding: 1px 3px; font-style: normal; font-size: 90%}
+.MJXp-scale0 {-webkit-transform: scaleX(.0); -moz-transform: scaleX(.0); -ms-transform: scaleX(.0); -o-transform: scaleX(.0); transform: scaleX(.0)}
+.MJXp-scale1 {-webkit-transform: scaleX(.1); -moz-transform: scaleX(.1); -ms-transform: scaleX(.1); -o-transform: scaleX(.1); transform: scaleX(.1)}
+.MJXp-scale2 {-webkit-transform: scaleX(.2); -moz-transform: scaleX(.2); -ms-transform: scaleX(.2); -o-transform: scaleX(.2); transform: scaleX(.2)}
+.MJXp-scale3 {-webkit-transform: scaleX(.3); -moz-transform: scaleX(.3); -ms-transform: scaleX(.3); -o-transform: scaleX(.3); transform: scaleX(.3)}
+.MJXp-scale4 {-webkit-transform: scaleX(.4); -moz-transform: scaleX(.4); -ms-transform: scaleX(.4); -o-transform: scaleX(.4); transform: scaleX(.4)}
+.MJXp-scale5 {-webkit-transform: scaleX(.5); -moz-transform: scaleX(.5); -ms-transform: scaleX(.5); -o-transform: scaleX(.5); transform: scaleX(.5)}
+.MJXp-scale6 {-webkit-transform: scaleX(.6); -moz-transform: scaleX(.6); -ms-transform: scaleX(.6); -o-transform: scaleX(.6); transform: scaleX(.6)}
+.MJXp-scale7 {-webkit-transform: scaleX(.7); -moz-transform: scaleX(.7); -ms-transform: scaleX(.7); -o-transform: scaleX(.7); transform: scaleX(.7)}
+.MJXp-scale8 {-webkit-transform: scaleX(.8); -moz-transform: scaleX(.8); -ms-transform: scaleX(.8); -o-transform: scaleX(.8); transform: scaleX(.8)}
+.MJXp-scale9 {-webkit-transform: scaleX(.9); -moz-transform: scaleX(.9); -ms-transform: scaleX(.9); -o-transform: scaleX(.9); transform: scaleX(.9)}
+.MathJax_PHTML .noError {vertical-align: ; font-size: 90%; text-align: left; color: black; padding: 1px 3px; border: 1px solid}
+    </style>
+</head>
+<body class="nodata  " style>
+<div class="main_father clearfix d-flex justify-content-center" style="height:100%;"><div class="container clearfix" id="mainBox"><main><div class="blog-content-box">
+  <div class="article-header-box" id="article-header-box">
+    <div class="article-header">
+      <div class="article-title-box">
+        <h1 class="title-article" id="articleContentId">android 14.0 去掉usb授权提示框 默认给予权限</h1>
+      </div>
+      <div class="article-info-box">
+          <div class="article-bar-top">
+              <div class="bar-content active">
+              <span class="article-type-text original">原创</span>
+                  <span class="time">于&nbsp;2024-07-27 02:45:00&nbsp;发布</span>
+                <span class="border-dian">·</span>
+                <span class="read-count">2.1k 阅读</span>
+                <div class="read-count-box is-like like-ab-new" data-type="top">
+                  <span class="border-dian">·</span>
+                  <img class="article-read-img article-heard-img active" style="display:none" id="is-like-imgactive-new" src="https://csdnimg.cn/release/blogv2/dist/pc/img/newHeart2023Active.png" alt="" referrerpolicy="no-referrer">
+                  <img class="article-read-img article-heard-img" style="display:block" id="is-like-img-new" src="https://csdnimg.cn/release/blogv2/dist/pc/img/newHeart2023Black.png" alt="" referrerpolicy="no-referrer">
+                  <span class="read-count" id="blog-digg-num" style="color:;">
+                      9
+                  </span>
+                </div>
+                <span class="border-dian">·</span>
+                <a id="blog_detail_zk_collection" class="un-collection" data-report-click="{&quot;mod&quot;:&quot;popu_823&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4232&quot;,&quot;ab&quot;:&quot;new&quot;}">
+                  <img class="article-collect-img article-heard-img un-collect-status isdefault" style="display:inline-block" src="https://csdnimg.cn/release/blogv2/dist/pc/img/tobarCollect2.png" alt="" referrerpolicy="no-referrer">
+                  <img class="article-collect-img article-heard-img collect-status isactive" style="display:none" src="https://csdnimg.cn/release/blogv2/dist/pc/img/tobarCollectionActive2.png" alt="" referrerpolicy="no-referrer">
+                  <span class="get-collection" style="color: rgb(153, 154, 170);">
+                      5
+                  </span>
+                </a>
+
+              </div>
+              <div class="operating active">
+              </div>
+          </div>
+          <div class="blog-tags-box">
+            <div class="tags-box artic-tag-box">
+                      <div class="article-tag">
+                        <span class="label">文章标签：</span>
+                      <p>
+                          <a rel="nofollow" data-report-query="spm=1001.2101.3001.4223" data-report-click="{&quot;mod&quot;:&quot;popu_626&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4223&quot;,&quot;strategy&quot;:&quot;android&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;extra&quot;:&quot;{\&quot;searchword\&quot;:\&quot;android\&quot;}&quot;}" class="tag-link-new" href="https://so.csdn.net/so/search/s.do?q=android&amp;t=all&amp;o=vip&amp;s=&amp;l=&amp;f=&amp;viparticle=&amp;from_tracking_code=tag_word&amp;from_code=app_blog_art" target="_blank">#android</a>
+                          <a rel="nofollow" data-report-query="spm=1001.2101.3001.4223" data-report-click="{&quot;mod&quot;:&quot;popu_626&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4223&quot;,&quot;strategy&quot;:&quot;usb&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;extra&quot;:&quot;{\&quot;searchword\&quot;:\&quot;usb\&quot;}&quot;}" class="tag-link-new" href="https://so.csdn.net/so/search/s.do?q=usb&amp;t=all&amp;o=vip&amp;s=&amp;l=&amp;f=&amp;viparticle=&amp;from_tracking_code=tag_word&amp;from_code=app_blog_art" target="_blank">#usb</a>
+                          <a rel="nofollow" data-report-query="spm=1001.2101.3001.4223" data-report-click="{&quot;mod&quot;:&quot;popu_626&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4223&quot;,&quot;strategy&quot;:&quot;usb授权&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;extra&quot;:&quot;{\&quot;searchword\&quot;:\&quot;usb授权\&quot;}&quot;}" class="tag-link-new" href="https://so.csdn.net/so/search/s.do?q=usb%E6%8E%88%E6%9D%83&amp;t=all&amp;o=vip&amp;s=&amp;l=&amp;f=&amp;viparticle=&amp;from_tracking_code=tag_word&amp;from_code=app_blog_art" target="_blank">#usb授权</a>
+                          <a rel="nofollow" data-report-query="spm=1001.2101.3001.4223" data-report-click="{&quot;mod&quot;:&quot;popu_626&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4223&quot;,&quot;strategy&quot;:&quot;usb授权提示框&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;extra&quot;:&quot;{\&quot;searchword\&quot;:\&quot;usb授权提示框\&quot;}&quot;}" class="tag-link-new" href="https://so.csdn.net/so/search/s.do?q=usb%E6%8E%88%E6%9D%83%E6%8F%90%E7%A4%BA%E6%A1%86&amp;t=all&amp;o=vip&amp;s=&amp;l=&amp;f=&amp;viparticle=&amp;from_tracking_code=tag_word&amp;from_code=app_blog_art" target="_blank">#usb授权提示框</a>
+                          <a rel="nofollow" data-report-query="spm=1001.2101.3001.4223" data-report-click="{&quot;mod&quot;:&quot;popu_626&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4223&quot;,&quot;strategy&quot;:&quot;授权框&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;extra&quot;:&quot;{\&quot;searchword\&quot;:\&quot;授权框\&quot;}&quot;}" class="tag-link-new" href="https://so.csdn.net/so/search/s.do?q=%E6%8E%88%E6%9D%83%E6%A1%86&amp;t=all&amp;o=vip&amp;s=&amp;l=&amp;f=&amp;viparticle=&amp;from_tracking_code=tag_word&amp;from_code=app_blog_art" target="_blank">#授权框</a>
+                      </p>
+                      </div>
+                <p class="community-name" id="community-name"></p>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+    
+        <div id="blogColumnPayAdvert" class="">
+              <div class="column-group">
+                <div class="column-group-item column-group0 column-group-item-one">
+                    <div class="item-l">
+                        <a class="item-target" href="https://blog.csdn.net/baidu_41666295/category_12589344.html" target="_blank" title="android 14.0 Rom定制化系列讲解" data-report-click="{&quot;spm&quot;:&quot;1001.2101.3001.6332&quot;}">
+                            <img class="item-target" src="https://i-blog.csdnimg.cn/blog_column_migrate/240da81a22797b557966c4a68201d47e.jpeg?x-oss-process=image/resize,m_fixed,h_224,w_224" alt="" referrerpolicy="no-referrer">
+                            <span class="title item-target">
+                                <span>
+                                <span class="tit">android 14.0 Rom定制化系列讲解</span>
+                                    <span class="dec">专栏收录该内容</span>
+                                </span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="item-m">
+                        <span>221 篇文章</span>
+                        <span class="old-add-new-box">
+                            <span class="price">¥99.90</span>
+                            <span class="oldprice">¥299.90</span>
+                        </span>
+                    </div>
+                    <div class="item-r">
+                                      <a class="item-target article-column-subscribe">已订阅
+                                      </a>
+                                      <a class="item-target column-studyvip-discount column-studyvip-pass" data-report-click="{&quot;spm&quot;:&quot;1001.2015.3001.8590&quot;}">8折续费
+                                      </a>
+                    </div>
+                </div>
+              </div>
+
+        </div>
+        <div class="learning_the_member_box">
+            <a href="https://www.csdn.net/vip?utm_source=bkzl_cjhy_ckqy" target="_blank">
+                <div class="left"><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/iconVIpCrown.png" alt="" referrerpolicy="no-referrer"><span>您已是超级会员，正在免费阅读会员专享内容</span></div>
+                <div class="right"><span>查看更多超级会员权益</span><img src="https://csdnimg.cn/release/blogv2/dist/components/img/vipIconArrowLeftWhite.png" alt="" referrerpolicy="no-referrer"></div>
+            </a>
+        </div>
+    <article class="baidu_pl">
+        <div id="article_content" class="article_content clearfix">
+        
+        
+                <div id="content_views" class="htmledit_views atom-one-dark">
+                    <h2><a name="t0"></a>1.概述</h2>
+
+<p>在14.0的系统rom产品开发中，在进行iot关于插入usb设备的开发过程中,在插入usb设备时会弹出usb授权提示框，也带来一些不便，<br>
+这个需要默认授予USB权限，插拔usb都不弹出usb弹窗所以这要从usb授权相关管理页默认给与usb权限，接下来分析下<br>
+相关的实现功能流程</p>
+
+<h2><a name="t1"></a>2.去掉usb授权提示框 默认给予权限的相关代码</h2>
+
+<pre data-index="0" class="new-version hljs set-code-show" name="code"><code class="hljs language-cobol"><ol class="hljs-ln" style="width:855px"><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="1"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbPermissionActivity.java</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="2"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbDebuggingActivity.java</div></div></li></ol></code><div class="opt-box"><button class="btn-code-notes ckeditor" style="background-image:url(https://i-operation.csdnimg.cn/images/a5fff6f6c9f0464c9a46b130c972952b.png);" data-report-click="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:0,&quot;ab&quot;:&quot;control&quot;}}">AI写代码</button><div class="hljs-button {2}" data-title="复制" onclick="hljs.copyCode(event)"></div></div></pre>
+
+<h2><a name="t2"></a>3.去掉usb授权提示框 默认给予权限的相关代码功能分析</h2>
+
+<p>在Android中，USB权限相关的操作是通过UsbManager来实现的。UsbPermissionActivity通常用于请求用户授予应用程序访问USB设备的权限。<br>
+当应用程序需要访问连接到设备上的USB设备时，可以使用以下步骤触发UsbPermissionActivity,来处理关于usb授权的相关功能，</p>
+
+<p>UsbDebuggingManager实现了Runnable,在run()方法中开启了一个LocalSocket,去读取底层的usb信息,做出响应的操作.<br>
+当插入usb设备的时候，弹出的usb授权对话框就是systemui app中的一个activity,如果你只是单纯的想改变这个UI,你现在只要到<br>
+/frameworks/base/packages/SystemUI/usb/目录下,找到UsbDebuggingActivity这个类,修改它的布局文件即可.等会再来看下这个类,做了哪些事情.<br>
+继续回到上面的分析,你会发现startConfirmation()方法在一个Handler被调用,什么情况下会出发这个Handler呢?原来,</p>
+
+<h2><a name="t3"></a>3.1UsbPermissionActivity.java关于usb授权弹窗的相关代码</h2>
+
+<p>在实现去掉usb授权提示框 默认给予权限的核心功能中，通过分析得知，<br>
+在进行usb设备开发的过程中，发现在插入usb后，通过adb shell命令adb shell dumpsys window w |findstr / |findstr name=发现usb授权窗就是UsbPermissionActivity 接下来看下相关代码，是怎么弹窗的<br>
+UsbPermissionActivity.java 去掉usb授权提示框</p>
+
+<pre data-index="1" class="new-version hljs set-code-height set-code-show" name="code"><code class="hljs language-cobol"><ol class="hljs-ln" style="width:847px"><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="1"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">   public <span class="hljs-keyword">class</span> UsbPermissionActivity extends AlertActivity</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="2"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              implements DialogInterface.OnClickListener, CheckBox.OnCheckedChangeListener {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="3"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    @<span class="hljs-keyword">Override</span></div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="4"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    public void onCreate(Bundle icicle) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="5"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-keyword">super</span>.onCreate(icicle);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="6"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        mUsbPermissionMessageHandler.init(UsbAudioWarningDialogMessage.<span class="hljs-keyword">TYPE</span>_PERMISSION,</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="7"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                mDialogHelper);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="8"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="9"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line"> </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="10"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    @<span class="hljs-keyword">Override</span></div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="11"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    protected void onResume() {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="12"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-keyword">super</span>.onResume();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="13"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-keyword">final</span> <span class="hljs-keyword">boolean</span> useRecordWarning <span class="hljs-operator">=</span> mDialogHelper.isUsbDevice()</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="14"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                <span class="hljs-operator">&amp;</span><span class="hljs-operator">&amp;</span> (mDialogHelper.deviceHasAudioCapture()</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="15"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                <span class="hljs-operator">&amp;</span><span class="hljs-operator">&amp;</span> !mDialogHelper.packageHasAudioRecordingPermission());</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="16"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line"> </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="17"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-keyword">final</span> int titleId <span class="hljs-operator">=</span> mUsbPermissionMessageHandler.getPromptTitleId();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="18"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-keyword">final</span> <span class="hljs-keyword">String</span> title <span class="hljs-operator">=</span> getString(titleId, mDialogHelper.getAppName(),</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="19"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                mDialogHelper.getDeviceDescription());</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="20"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-keyword">final</span> int messageId <span class="hljs-operator">=</span> mUsbPermissionMessageHandler.getMessageId();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="21"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-keyword">String</span> message <span class="hljs-operator">=</span> (messageId !<span class="hljs-operator">=</span> Resources.ID_<span class="hljs-keyword">NULL</span>)</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="22"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                ? getString(messageId, mDialogHelper.getAppName(),</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="23"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                mDialogHelper.getDeviceDescription()) : <span class="hljs-keyword">null</span>;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="24"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        setAlertParams(title, message);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="25"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line"> </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="26"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-operator">/</span><span class="hljs-operator">/</span> Only show the <span class="hljs-string">"always use"</span> checkbox <span class="hljs-keyword">if</span> there <span class="hljs-keyword">is</span> <span class="hljs-keyword">no</span> USB<span class="hljs-operator">/</span><span class="hljs-keyword">Record</span> warning</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="27"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        <span class="hljs-keyword">if</span> (!useRecordWarning <span class="hljs-operator">&amp;</span><span class="hljs-operator">&amp;</span> mDialogHelper.canBeDefault()) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="28"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">            addAlwaysUseCheckbo<span class="hljs-type">x()</span>;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="29"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">        }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="30"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">      </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="31"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">       setupAlert();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="32"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">          }</div></div></li></ol></code><div class="opt-box"><button class="btn-code-notes ckeditor" style="background-image:url(https://i-operation.csdnimg.cn/images/a5fff6f6c9f0464c9a46b130c972952b.png);" data-report-view="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:1,&quot;ab&quot;:&quot;control&quot;}}" data-report-click="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:1,&quot;ab&quot;:&quot;control&quot;}}">AI写代码</button><div class="hljs-button {2}" data-title="复制" onclick="hljs.copyCode(event)"></div></div></pre>
+
+<p>在实现去掉usb授权提示框 默认给予权限的核心功能中，通过分析得知，<br>
+在通过上述UsbPermissionActivity.java 的相关源码分析得知，<br>
+在进入UsbPermissionActivity的时候在onCreate中的setupAlert()就是弹出授权框的相关代码 所以去掉授权框，<br>
+然后默认授予权限，就需要注释掉相关代码就好 具体修改为:</p>
+
+<pre data-index="2" class="new-version hljs set-code-height set-code-show" name="code"><code class="hljs language-cobol"><ol class="hljs-ln" style="width:1729px"><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="1"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">   diff --git a<span class="hljs-operator">/</span>frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbPermissionActivity.java b<span class="hljs-operator">/</span>frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbPermissionActivity.java</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="2"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-keyword">index</span> <span class="hljs-number">238407</span>a..afeddd<span class="hljs-number">4</span> <span class="hljs-number">100644</span></div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="3"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    --- a<span class="hljs-operator">/</span>frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbPermissionActivity.java</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="4"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span><span class="hljs-operator">+</span><span class="hljs-operator">+</span> b<span class="hljs-operator">/</span>frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbPermissionActivity.java</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="5"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    @@ -<span class="hljs-number">134,6</span> <span class="hljs-operator">+</span><span class="hljs-number">134,9</span> @@ public <span class="hljs-keyword">class</span> UsbPermissionActivity extends AlertActivity</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="6"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="7"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">     </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="8"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">   <span class="hljs-operator"> - </span>        setupAlert();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="9"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>   <span class="hljs-operator">/</span><span class="hljs-operator">/</span>setupAlert();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="10"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>		Log.d(TAG, <span class="hljs-string">"grant usb permission automatically"</span>);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="11"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>		mPermissionGranted <span class="hljs-operator">=</span> <span class="hljs-keyword">true</span>;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="12"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>    	finish();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="13"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">     </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="14"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    }</div></div></li></ol></code><div class="opt-box"><button class="btn-code-notes ckeditor" style="background-image:url(https://i-operation.csdnimg.cn/images/a5fff6f6c9f0464c9a46b130c972952b.png);" data-report-view="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:2,&quot;ab&quot;:&quot;control&quot;}}" data-report-click="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:2,&quot;ab&quot;:&quot;control&quot;}}">AI写代码</button><div class="hljs-button {2}" data-title="复制" onclick="hljs.copyCode(event)"></div></div></pre>
+
+<h2><a name="t4"></a>3.2 UsbDebuggingActivity.java中给usb授权的相关功能实现</h2>
+
+<p>在实现去掉usb授权提示框 默认给予权限的核心功能中，通过分析得知，<br>
+在分析UsbDebuggingActivity.java中的相关代码后得知，UsbDebuggingActivity.java就是弹出的usb授权弹窗，所以需要在这里类的UsbDisconnectedReceiver的接收广播中，直接处理默认usb授权的功能，接下来具体分析实现相关的功能</p>
+
+<pre data-index="3" class="new-version hljs set-code-height set-code-show" name="code"><code class="hljs language-cobol"><ol class="hljs-ln" style="width:939px"><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="1"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">   public <span class="hljs-keyword">class</span> UsbDebuggingActivity extends AlertActivity</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="2"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                                        implements DialogInterface.OnClickListener {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="3"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">         @<span class="hljs-keyword">Override</span></div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="4"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">         public void onCreate(Bundle icicle) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="5"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             Window window <span class="hljs-operator">=</span> getWindow();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="6"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             window.addSystemFlags(</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="7"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                     WindowManager.LayoutParams.SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="8"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             window.setType(WindowManager.LayoutParams.<span class="hljs-keyword">TYPE</span>_SYSTEM_DIALOG);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="9"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">     </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="10"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             <span class="hljs-keyword">super</span>.onCreate(icicle);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="11"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">     </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="12"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             ......</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="13"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             <span class="hljs-keyword">final</span> AlertController.AlertParams ap <span class="hljs-operator">=</span> mAlertParams;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="14"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             ap.mTitle <span class="hljs-operator">=</span> getString(R.<span class="hljs-keyword">string</span>.usb_debugging_title);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="15"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             ap.mMessage <span class="hljs-operator">=</span> getString(R.<span class="hljs-keyword">string</span>.usb_debugging_message, fingerprints);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="16"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             ap.mPositiveButtonText <span class="hljs-operator">=</span> getString(R.<span class="hljs-keyword">string</span>.usb_debugging_allow);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="17"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             ap.mNegativeButtonText <span class="hljs-operator">=</span> getString(android.R.<span class="hljs-keyword">string</span>.<span class="hljs-keyword">cancel</span>);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="18"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             ap.mPositiveButtonListener <span class="hljs-operator">=</span> this;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="19"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             ap.mNegativeButtonListener <span class="hljs-operator">=</span> this;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="20"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">     </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="21"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             <span class="hljs-operator">/</span><span class="hljs-operator">/</span> <span class="hljs-keyword">add</span> <span class="hljs-string">"always allow"</span> checkbox</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="22"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             LayoutInflater inflater <span class="hljs-operator">=</span> LayoutInflater.<span class="hljs-keyword">from</span>(ap.mContext);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="23"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             View checkbox <span class="hljs-operator">=</span> inflater.inflate(com.android.internal.R.layout.always_<span class="hljs-keyword">use</span>_checkbox, <span class="hljs-keyword">null</span>);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="24"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             mAlwaysAllow <span class="hljs-operator">=</span> (CheckBox)checkbox.findViewById(com.android.internal.R.id.alwaysUse);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="25"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             mAlwaysAllow.setText(getString(R.<span class="hljs-keyword">string</span>.usb_debugging_always));</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="26"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">             ap.mView <span class="hljs-operator">=</span> checkbox;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="27"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              window.setCloseOnTouchOutside(<span class="hljs-keyword">false</span>);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="28"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">      </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="29"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              setupAlert();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="30"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">          }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="31"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">          private <span class="hljs-keyword">class</span> UsbDisconnectedReceiver extends BroadcastReceiver {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="32"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              private <span class="hljs-keyword">final</span> Activity mActivity;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="33"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              public UsbDisconnectedReceiver(Activity activity) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="34"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                  mActivity <span class="hljs-operator">=</span> activity;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="35"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="36"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">      </div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="37"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              @<span class="hljs-keyword">Override</span></div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="38"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              public void onReceive(Context <span class="hljs-keyword">content</span>, Intent intent) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="39"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                  <span class="hljs-keyword">String</span> action <span class="hljs-operator">=</span> intent.getAction();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="40"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                  <span class="hljs-keyword">if</span> (!UsbManager.ACTION_USB_STATE.equals(action)) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="41"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                      <span class="hljs-keyword">return</span>;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="42"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                  }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="43"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                  <span class="hljs-keyword">boolean</span> connected <span class="hljs-operator">=</span> intent.getBooleanExtra(UsbManager.USB_CONNECTED, <span class="hljs-keyword">false</span>);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="44"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                  <span class="hljs-keyword">if</span> (!connected) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="45"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                      notifyService(<span class="hljs-keyword">false</span>);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="46"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                      mActivity.finish();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="47"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">                  }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="48"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">              }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="49"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">          }</div></div></li></ol></code><div class="opt-box"><button class="btn-code-notes ckeditor" style="background-image:url(https://i-operation.csdnimg.cn/images/a5fff6f6c9f0464c9a46b130c972952b.png);" data-report-view="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:3,&quot;ab&quot;:&quot;control&quot;}}" data-report-click="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:3,&quot;ab&quot;:&quot;control&quot;}}">AI写代码</button><div class="hljs-button {2}" data-title="复制" onclick="hljs.copyCode(event)"></div></div></pre>
+
+<p>在实现去掉usb授权提示框 默认给予权限的核心功能中，通过分析得知，<br>
+通过上述UsbDebuggingActivity.java中分析得知，<br>
+在oncreate中通过注册UsbDisconnectedReceiver的监听广播。当usb状态变化时，连接usb 当未连接时关闭当前窗口<br>
+所以可以在此修改默认为false，然后用usb的binder通讯默认授权连接usb<br>
+具体修改如下:</p>
+
+<pre data-index="4" class="new-version hljs set-code-height set-code-show" name="code"><code class="hljs language-cobol"><ol class="hljs-ln" style="width:1713px"><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="1"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">   diff --git a<span class="hljs-operator">/</span>frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbDebuggingActivity.java b<span class="hljs-operator">/</span>frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbDebuggingActivity.java</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="2"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-keyword">index</span> <span class="hljs-number">66</span>d<span class="hljs-number">5</span>ee<span class="hljs-number">1</span>..<span class="hljs-number">05</span>cc<span class="hljs-number">9</span>a<span class="hljs-number">2</span> <span class="hljs-number">100644</span></div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="3"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    --- a<span class="hljs-operator">/</span>frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbDebuggingActivity.java</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="4"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span><span class="hljs-operator">+</span><span class="hljs-operator">+</span> b<span class="hljs-operator">/</span>frameworks<span class="hljs-operator">/</span>base<span class="hljs-operator">/</span>packages<span class="hljs-operator">/</span>SystemUI<span class="hljs-operator">/</span>src<span class="hljs-operator">/</span>com<span class="hljs-operator">/</span>android<span class="hljs-operator">/</span>systemui<span class="hljs-operator">/</span>usb<span class="hljs-operator">/</span>UsbDebuggingActivity.java</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="5"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    @@ -<span class="hljs-number">126,10</span> <span class="hljs-operator">+</span><span class="hljs-number">126,20</span> @@ public <span class="hljs-keyword">class</span> UsbDebuggingActivity extends AlertActivity</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="6"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-keyword">if</span> (!UsbManager.ACTION_USB_STATE.equals(action)) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="7"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-keyword">return</span>;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="8"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="9"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">   <span class="hljs-operator"> - </span>           <span class="hljs-keyword">boolean</span> connected <span class="hljs-operator">=</span> intent.getBooleanExtra(UsbManager.USB_CONNECTED, <span class="hljs-keyword">false</span>);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="10"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">   <span class="hljs-operator"> - </span>           <span class="hljs-keyword">if</span> (!connected) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="11"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>            <span class="hljs-operator">/</span><span class="hljs-operator">/</span><span class="hljs-keyword">boolean</span> connected <span class="hljs-operator">=</span> intent.getBooleanExtra(UsbManager.USB_CONNECTED, <span class="hljs-keyword">false</span>);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="12"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>            <span class="hljs-keyword">boolean</span> connected <span class="hljs-operator">=</span> <span class="hljs-keyword">false</span>;</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="13"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>			<span class="hljs-keyword">if</span> (!connected) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="14"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    mActivity.finish();</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="15"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="16"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">/</span><span class="hljs-operator">/</span>增加usb授权的相关代码</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="17"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span></div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="18"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>			try {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="19"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>				 IBinder b <span class="hljs-operator">=</span> ServiceManager.getService(ADB_SERVICE);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="20"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>				 IAdbManager service <span class="hljs-operator">=</span> IAdbManager.Stub.asInterface(b);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="21"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>				 service.allowDebugging(<span class="hljs-keyword">true</span>, mKey);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="22"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>				 } catch (<span class="hljs-keyword">Exception</span> e) {</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="23"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>				 	Log.e(TAG, <span class="hljs-string">"Unable to notify Usb service"</span>, e);</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="24"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span>				 }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="25"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    <span class="hljs-operator">+</span></div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="26"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    }</div></div></li><li><div class="hljs-ln-numbers"><div class="hljs-ln-line hljs-ln-n" data-line-number="27"></div></div><div class="hljs-ln-code"><div class="hljs-ln-line">    }</div></div></li></ol></code><div class="opt-box"><button class="btn-code-notes ckeditor" style="background-image:url(https://i-operation.csdnimg.cn/images/a5fff6f6c9f0464c9a46b130c972952b.png);" data-report-view="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:4,&quot;ab&quot;:&quot;control&quot;}}" data-report-click="{&quot;spm&quot;:&quot;3001.10436&quot;,&quot;dest&quot;:&quot;https://trae.com.cn?utm_source=community&amp;utm_medium=csdn&amp;utm_campaign=daima&quot;,&quot;extra&quot;:{&quot;index&quot;:4,&quot;ab&quot;:&quot;control&quot;}}">AI写代码</button><div class="hljs-button {2}" data-title="复制" onclick="hljs.copyCode(event)"></div></div></pre>
+
+<p></p>
+
+                </div><div data-report-view="{&quot;mod&quot;:&quot;1585297308_001&quot;,&quot;spm&quot;:&quot;1001.2101.3001.6548&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/baidu_41666295/article/details/140726069&quot;,&quot;extend1&quot;:&quot;pc&quot;,&quot;ab&quot;:&quot;new&quot;}"><div></div></div>
+        </div>
+    </article>
+
+
+
+  
+</div></main></div></div>
+</body>
+</html>
